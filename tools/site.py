@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 from .settings import ROOT, checked_path, configure
 
 PAGES={'current.html','current.css','forecast.html','forecast.css','studies/forecast.json','index.html','studio.css','story.html','story.css','compare.html','compare.css','portrait.html','portrait.css'}
-ALLOWED={'assets':{'.wasm','.mesh','.json','.bin','.webp'},'config':{'.json'},
+ALLOWED={'assets':{'.wasm','.mesh','.json','.bin','.webp','.jpg','.png'},'config':{'.json'},
          'vendor':{'.js','.txt'},'src':{'.mjs'},'stories':{'.json'},
          'examples':{'.mjs','.html','.css'},'media':{'.webp','.png','.jpg','.mp4','.gif'}}
 TYPES={'.mjs':'text/javascript','.js':'text/javascript','.wasm':'application/wasm'}

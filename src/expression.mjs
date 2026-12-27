@@ -34,9 +34,10 @@ function rhinarium(parent,s,display,asset){
  const group=finish(new T.Group(),'Nose and nostrils',parent);
  group.position.copy(ctr);
  const map=chart(asset,ctr,X,Y,Z.clone().negate(),rx*r.limit);
- const material=new T.MeshStandardMaterial({vertexColors:true,roughness:r.roughness,metalness:r.metal,side:T.DoubleSide});
- // A small Voronoi field breaks up specular highlights without changing
- // the silhouette or moving the nose away from its barycentric anchors.
+ const material=new T.MeshPhysicalMaterial({vertexColors:true,roughness:r.roughness,metalness:r.metal,
+   clearcoat:0.72,clearcoatRoughness:0.16,ior:1.376,reflectivity:0.65,side:T.DoubleSide});
+ // Dual-scale polygonal cobblestone dermatoglyphics + wet mucosa roughness modulation
+ // breaks up specular highlights into organic dome glints while keeping crevices dark.
  material.onBeforeCompile=s=>{
    s.uniforms.poreSettings={value:vec(r.pores,r.facet,r.speck)};
    s.uniforms.pitDepth={value:r.roughPits??0};
@@ -59,23 +60,29 @@ function rhinarium(parent,s,display,asset){
          float h=dot(v,v);
          if(h<best){next=best;best=h;delta=v;}else next=min(next,h);
        }
-       return vec3(delta,smoothstep(.0,.1,next-best));
+       return vec3(delta,smoothstep(.0,.12,next-best));
      }
    `+s.fragmentShader.replace('#include <color_fragment>',`
      #include <color_fragment>
      vec2 grid=nasalUV*poreSettings.x;
      float resolve=1.-smoothstep(.43,1.98,length(fwidth(grid)));
      vec3 slip=leather(grid);
-     float pit=1.-smoothstep(.04,.233,length(slip.xy));
+     vec3 microCell=leather(grid*2.35+slip.xy*.52);
+     float dome=slip.z;
+     float pit=1.-smoothstep(.04,.24,length(slip.xy));
      float shape=nasalUV.x*2.-1.;
-     float specks=leather(grid*2.51+slip.xy*.68).z;
-     diffuseColor.rgb*=1.+(slip.z-.64)*resolve*poreSettings.z
-       -pitDepth*resolve*(pit+.45*specks)*(.5+shape*shape);
+     diffuseColor.rgb*=1.+(dome-.60)*resolve*poreSettings.z
+       -pitDepth*resolve*(pit*.75+.42*(1.-microCell.z))*(.5+shape*shape);
+   `).replace('#include <roughnessmap_fragment>',`
+     #include <roughnessmap_fragment>
+     // Wet cobblestone domes glisten (~0.13); inter-polygonal grooves stay matte (~0.44).
+     roughnessFactor=mix(roughnessFactor,mix(.44,max(.11,roughnessFactor*.88),dome),resolve*.85);
    `).replace('#include <normal_fragment_maps>',`
      #include <normal_fragment_maps>
      vec3 east=normalize(dFdx(vViewPosition)+vec3(.00001));
      vec3 north=normalize(dFdy(vViewPosition)+vec3(.00001));
-     normal=normalize(normal+(slip.x*east+slip.y*north)*resolve*poreSettings.y);
+     vec2 bumpSlope=slip.xy+microCell.xy*.32;
+     normal=normalize(normal+(bumpSlope.x*east+bumpSlope.y*north)*resolve*poreSettings.y);
    `);
  };
  const strip=grid(group,'Nasal leather',d.noseSteps,d.resolution,material);
@@ -135,9 +142,22 @@ export function expression(root,s,asset,display,observation=null){
  const eyes=optics(parent,s,asset,d,observation);
  const nose=rhinarium(parent,s,display,asset);
  const material=(value,roughness)=>new T.MeshStandardMaterial({color:value,roughness,side:T.DoubleSide});
+ const whiskerMaterial=(value,roughness)=>{
+   const wm=new T.MeshPhysicalMaterial({color:value,roughness:Math.min(roughness,0.28),
+     clearcoat:0.72,clearcoatRoughness:0.18,ior:1.55,side:T.DoubleSide});
+   // Translucent alpha-keratin catchlight along backlit vibrissae shafts
+   wm.onBeforeCompile=sh=>{
+     sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>',`
+       float wFres=pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.4);
+       outgoingLight+=vec3(.52,.44,.34)*wFres*.65;
+       #include <opaque_fragment>
+     `);
+   };
+   return wm;
+ };
  const fanSpec=d.variants[asset.id]?.fan,edge=d.variants[asset.id]?.labial;
  const lip=material(edge?.tone??d.lip.tone,.794),follicle=material(fanSpec?.base??'#62463a',.87);
- const hairs=material(fanSpec?.whisker??s.mouth.whiskerColor,fanSpec?.gloss??.662);
+ const hairs=whiskerMaterial(fanSpec?.whisker??s.mouth.whiskerColor,fanSpec?.gloss??.28);
  const n=s.nose,m=s.mouth;
  const anchor=[],records=[],rand=noise(display.sampling.seed);
  const steps=d.whiskerSteps,inverse=mat(),shift=vec();
@@ -184,7 +204,7 @@ export function expression(root,s,asset,display,observation=null){
      records.push({whisker,points,side,len,site,base,phase:i,fan:fanSpec,rest:points.map(pt=>pt.clone())});
    }
  }
- const brow=d.brows,hairline=material(brow.tone,brow.drop);
+ const brow=d.brows,hairline=whiskerMaterial(brow.tone,Math.min(brow.drop,.34));
  for(const side of SIDES){
    const {center,u,v,n}=eyeBasis(s,side),w=s.eyes.width;
    const find=chart(asset,center,u,v,n,w*brow.span);

@@ -2,6 +2,24 @@ import {T,vec,color,noise,TAU,clamp,finish,lerp} from './common.mjs';
 
 import {leavesInWind} from './filter-light.mjs';
 
+function scannedPbr(file,srgb=false){
+ if(typeof window==='undefined'||window.fieldworkBundle)return null;
+ try{
+   const url=new URL('../assets/pbr/'+file,import.meta.url).href;
+   const tex=new T.TextureLoader().load(url,t=>{
+     t.wrapS=t.wrapT=T.RepeatWrapping;
+     t.anisotropy=8;
+     t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;
+     t.needsUpdate=true;
+   },undefined,()=>{});
+   tex.wrapS=tex.wrapT=T.RepeatWrapping;
+   tex.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;
+   return tex;
+ }catch{
+   return null;
+ }
+}
+
 // Small shapes sharing a finish use one indexed geometry. Normals are
 // continuous along each blade and branch but separate at material seams.
 export function batch(){
@@ -44,10 +62,15 @@ float soilValue(vec2 p){
 `;
 
 export function weathered(material,kind,params){
- material.customProgramCacheKey=()=>kind;
+ material.customProgramCacheKey=()=>kind+'-pbr';
+ const pbrDiff=scannedPbr(kind==='bark'?'bark_willow_diff.jpg':'forest_ground_diff.jpg',true);
+ const pbrNor=scannedPbr(kind==='bark'?'bark_willow_nor.jpg':'forest_ground_nor.jpg',false);
  material.onBeforeCompile=shader=>{
    shader.vertexShader='varying vec3 surfacePoint;\n'+shader.vertexShader.replace('#include <begin_vertex>',
     '#include <begin_vertex>\n surfacePoint=(modelMatrix*vec4(transformed,1.)).xyz;');
+   shader.uniforms.pbrDiff={value:pbrDiff};
+   shader.uniforms.pbrNor={value:pbrNor};
+   shader.uniforms.usePbr={value:pbrDiff?1:0};
    let paint;
    if(kind==='bark'){
      paint=`
@@ -57,8 +80,14 @@ export function weathered(material,kind,params){
        float vein=patchValue(grid*vec2(33.,4.1)+broad*.93);
        float chips=patchValue((surfacePoint.xz+surfacePoint.y*.127)*196.);
        float moss=smoothstep(.32,.87,broad+vein*.23-surfacePoint.y*.19+chips*.16);
-       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.089,.123,.029),moss*.79);
-       diffuseColor.rgb*=.51+.43*cracks+.38*vein+.147*chips;
+       vec3 procBark=mix(diffuseColor.rgb,vec3(.089,.123,.029),moss*.79)*(.51+.43*cracks+.38*vein+.147*chips);
+       if(usePbr>.5){
+         vec2 buv=vec2((surfacePoint.x+surfacePoint.z)*.65,surfacePoint.y*.42);
+         vec3 scanBark=texture2D(pbrDiff,buv).rgb;
+         diffuseColor.rgb=mix(procBark,mix(scanBark*.92,vec3(.07,.11,.025),moss*.52),.72);
+       }else{
+         diffuseColor.rgb=procBark;
+       }
      `;
    }else{
      for(const key of ['trail','moss','soil','dust','wet'])shader.uniforms[key]={value:color(params[key])};
@@ -81,18 +110,38 @@ export function weathered(material,kind,params){
        float shadow=smoothstep(.18,.618,.79*shade+patches*.13+stones*.118);
        vec3 coat=mix(base,dust,pebbles*.18+smoothstep(.47,.67,broad)*path*.24);
        coat=mix(coat,wet,.32*(1.-damp));
-       diffuseColor.rgb=coat*(.33+.89*shadow)*(.59+.33*stones+.26*speck+.21*grain);
+       vec3 procSoil=coat*(.33+.89*shadow)*(.59+.33*stones+.26*speck+.21*grain);
+       if(usePbr>.5){
+         vec3 scanSoil=mix(texture2D(pbrDiff,p*.55).rgb,texture2D(pbrDiff,p*.18+vec2(.3,.7)).rgb,.35);
+         diffuseColor.rgb=mix(procSoil,scanSoil*(.52+.68*shadow)*mix(vec3(.86,.92,.76),vec3(1.06,.95,.84),path),.68);
+       }else{
+         diffuseColor.rgb=procSoil;
+       }
      `;
    }
-   shader.fragmentShader='varying vec3 surfacePoint;\n'+noiseField+
+   shader.fragmentShader='varying vec3 surfacePoint;uniform sampler2D pbrDiff,pbrNor;uniform float usePbr;\n'+noiseField+
      (kind==='bark'?'':'uniform vec3 trail,moss,soil,dust,wet;uniform float pathRadius;\n')+
-     shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+paint);
+     shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+paint)
+       .replace('#include <normal_fragment_maps>',`
+         #include <normal_fragment_maps>
+         if(usePbr>.5){
+           vec2 nuv=`+(kind==='bark'?'vec2((surfacePoint.x+surfacePoint.z)*.65,surfacePoint.y*.42)':'surfacePoint.xz*.55')+`;
+           vec3 tn=texture2D(pbrNor,nuv).xyz*2.-1.;
+           normal=normalize(normal+vec3(tn.x,tn.y,0.)*.32);
+         }
+       `);
  };
  return material;
 }
 
 function stone(d){
- const material=new T.MeshStandardMaterial({roughness:.913});
+ const rockDiff=scannedPbr('mossy_rock_diff.jpg',true);
+ const rockNor=scannedPbr('mossy_rock_nor.jpg',false);
+ const rockRough=scannedPbr('mossy_rock_rough.jpg',false);
+ const material=new T.MeshStandardMaterial({
+   map:rockDiff,normalMap:rockNor,normalScale:new T.Vector2(1.1,1.1),
+   roughnessMap:rockRough,roughness:.88
+ });
  material.onBeforeCompile=s=>{
    Object.assign(s.uniforms,{textureScale:{value:vec(d.stone,d.lichen,d.sand)}});
    s.vertexShader='varying vec3 stoneSurface;\n'+s.vertexShader.replace('#include <begin_vertex>',
@@ -107,20 +156,20 @@ function stone(d){
      float sand=patchValue(uvStone*textureScale.z);
      float fleck=smoothstep(.58,.81,sand+ridge*.09)*lichen;
      vec3 land=mix(vec3(.026,.035,.009),vec3(.184,.208,.091),.74*vein+.31*ridge);
-     diffuseColor.rgb=mix(diffuseColor.rgb*(.48+.8*sand+.29*vein),land,.68*lichen);
+     diffuseColor.rgb=mix(diffuseColor.rgb*(.64+.58*sand+.22*vein),land,.44*lichen);
      diffuseColor.rgb+=vec3(.046,.06,.031)*fleck;
     `).replace('#include <normal_fragment_maps>',`
      #include <normal_fragment_maps>
-     normal=normalize(normal+vec3(.18*(sand-.5),.23*(vein-.5),.13*(ridge-.5)));
+     normal=normalize(normal+vec3(.14*(sand-.5),.18*(vein-.5),.10*(ridge-.5)));
     `);
  };
  return material;
 }
 export function topography(parent,c,rng,d){
  const floor=finish(new T.Mesh(new T.PlaneGeometry(c.size,c.size),
-   weathered(new T.MeshStandardMaterial({roughness:.985}),'loam',c)),'Woodland path',parent);
+   weathered(new T.MeshStandardMaterial({roughness:.96}),'loam',c)),'Woodland path',parent);
  floor.rotation.x=-TAU*.25;floor.receiveShadow=true;
- const rocks=new T.InstancedMesh(new T.IcosahedronGeometry(1,2),stone(d),c.rockCount);
+ const rocks=new T.InstancedMesh(new T.IcosahedronGeometry(1,3),stone(d),c.rockCount);
  const item=new T.Object3D();
  for(let j=0;j<c.rockCount;j++){
    const x=(rng()-.5)*c.scatter*1.88,edge=j<c.rockCount*.37;

@@ -50,9 +50,11 @@ export async function cinema(lib,story,{quality='compact',width=960,height=540,r
  const engine=renderer??new T.WebGLRenderer({antialias:false,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
  engine.shadowMap.enabled=true;
  engine.shadowMap.type=T.PCFShadowMap;
+ engine.toneMapping=T.ACESFilmicToneMapping;
+ engine.toneMappingExposure=1.0;
  const scene=new T.Scene();
  const camera=new T.PerspectiveCamera(32,width/height,settings.near,settings.far);
- const print=lens(engine,camera,cfg.woods,quality);
+ const print=lens(engine,camera,cfg.woods,quality,cfg.finish.hyperreal);
  const stage=woodland(scene,cfg,story,quality);
  const probe=eyeProbe(engine,stage,cfg,quality);
  const labels=document.createElement('canvas'),ctx=labels.getContext('2d');

@@ -41,7 +41,7 @@ async function main(){
  const c=gaze.portrait,v=gaze.viewer,limits=v.limits;
  const matched=f=>put('sourceFrame','Video · F '+f+' · '+study.point(f).state);
  const video=referenceVideo(id('clip'),v.reference,say,matched);
- const options=['coat','light','layer','speed','shape'];
+ const options=['coat','finish','light','layer','speed','shape'];
  const switches=['depth','fixed','left','rays','tracked','paired'];
  const selected=['undercoat','down','guards','vibrissae'];
  const flags={};
@@ -53,6 +53,8 @@ async function main(){
    field.append(box,label);id('passes').append(field);
  }
  settings.profiles.fox.styles.forEach(({name},i)=>id('coat').add(new Option(name,i)));
+ for(const [key,spec] of Object.entries(settings.finish.coats))id('finish').add(new Option(spec.title,key));
+ id('finish').value=Object.hasOwn(settings.finish.coats,'hyperreal')?'hyperreal':'field';
  const speed=id('speed');
  speed.value=[...speed.options].find(q=>Number(q.value)===v.rate).value;
  for(const k of options)id(k).value=select(k,read(k));
@@ -78,7 +80,7 @@ async function main(){
    const other=(angle!=='match'&&id('left').checked)!==(base<0),primary=gaze.aim[angle].angle;
    const side=other?-1:1;
    const aim=angle==='eye'?Math.max(v.barrier,primary+yaw):primary+yaw;
-   return {take:study.name,clock,angle,yaw:angle==='match'?yaw:side*aim-primary,pitch,zoom:+zoom.value,coat:+read('coat'),
+   return {take:study.name,clock,angle,yaw:angle==='match'?yaw:side*aim-primary,pitch,zoom:+zoom.value,coat:+read('coat'),material:read('finish'),
      light:read('light'),lighting:other?{azimuth:-c.light.azimuth}:{},layer:read('layer'),
      fixed:id('fixed').checked,tracked:id('tracked').checked,paired:id('paired').checked,depth:id('depth').checked,rays:!playing&&id('rays').checked?'face':'off'};
  }
@@ -211,7 +213,7 @@ async function main(){
  for(const node of list('clock'))node.onclick=()=>{
    clock=node.dataset.clock;controls();
  };
- for(const k of ['light','coat','layer',...switches,...selected])id(k).onchange=()=>{
+ for(const k of ['light','coat','finish','layer',...switches,...selected])id(k).onchange=()=>{
    if(selected.includes(k))flags[k]=id(k).checked;
    if(k==='rays'&&id(k).checked)play(false,false);
    controls();

@@ -42,12 +42,15 @@ async function main(){
  const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true});
  renderer.shadowMap.enabled=true;
  renderer.shadowMap.type=T.PCFShadowMap;
+ renderer.toneMapping=T.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.06;
  const canvas=renderer.domElement;
  canvas.setAttribute('aria-label','Interactive three-dimensional animal');
  stage.prepend(canvas);
  const setDesign=habitat(scene,cfg.display,cfg.stage);
  const level=byId('quality'),notes=byId('notes'),tools=byId('surfacePanel');
- let animal,frame=0,elapsed=0,mode='trot',source=null,layer='fur',coat=0,material='field';
+ let animal,frame=0,elapsed=0,mode='trot',source=null,layer='fur',coat=0;
+ let material=Object.hasOwn(finish.coats,query.get('finish')??'')?query.get('finish'):(Object.hasOwn(finish.coats,'hyperreal')?'hyperreal':'field');
  let busy=true,playing=!query.has('paused')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
  let rate=timeline.rate,last=0,duration=clock.duration,serial=0;
  const look={x:0,y:0,dx:0,dy:0},inputs=new Map(),stepsByName=Object.fromEntries(studies.map(r=>[r.id,r]));
@@ -285,7 +288,7 @@ async function main(){
    for(const key of scaleIds)byId(key).checked=true;
    for(const pass of filters)byId('pass-'+pass.id).checked=flags[pass.id]=true;
    rayMode.value='auto';animal.passes.set(cam.camera,flags);
-   material=byId('finish').value='field';materials();
+   material=byId('finish').value=Object.hasOwn(finish.coats,'hyperreal')?'hyperreal':'field';materials();
  });
  on('before','pointerdown',e=>{e.target.setPointerCapture(e.pointerId);materials(true)});
  on('before','lostpointercapture',()=>materials());

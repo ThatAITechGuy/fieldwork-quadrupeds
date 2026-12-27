@@ -22,8 +22,8 @@ const corneaFragment=`
 varying vec2 plane;
 varying vec3 here, surf, outward,tangent,vertical;
 uniform float radius, pupil, side, aspect, opening, dilation;
-uniform vec3 irisColor;
-uniform float powerRatio,chamber,edgeDepth,linerShade,tilt,wrapLight,falloff;
+uniform vec3 irisColor, tapetumHue;
+uniform float powerRatio,chamber,edgeDepth,linerShade,tilt,wrapLight,falloff,tapetumGain;
 uniform samplerCube grove;
 uniform float nictitating, glare, reflected,irisWidth,lux,glaze,shade,catchLight,reflectanceScale;
 uniform vec3 keyRay;
@@ -34,10 +34,9 @@ float stripe(float theta,float rate) {
 void main(){
   vec3 V=normalize(cameraPosition-here), N=normalize(surf);
   if (dot(N,outward)<0.) N=-N;
-  // Continue the camera ray through the tear layer to the iris plane.
-  // Only that plane moves with gaze. The corneal reflection stays put.
+  // Continue the camera ray through the corneal stroma (IOR = 1.376 -> eta = 0.7267).
   vec3 front=normalize(outward);
-  vec3 transmitted=refract(-V,N,powerRatio);
+  vec3 transmitted=refract(-V,N,min(powerRatio,.7267));
   float dz=max(-dot(transmitted,front),.27);
   vec2 offset=vec2(dot(transmitted,tangent),dot(transmitted,vertical))/dz;
   vec2 xy=plane+vec2(0.,tilt*plane.x);
@@ -50,24 +49,28 @@ void main(){
   float k=clamp(.55+.32*stripe(a,71.)+.22*stripe(a,38.)+.15*stripe(a+r*.021,123.),0.,1.);
   float w=clamp(.533-.398*p.y/aspect,.09,1.);
   float inner=1.-smoothstep(.0,.83,r);
-  float mottling=.74+.46*k+.17*stripe(a-r*.06,16.)*inner;
+  float mottling=.74+.48*k+.19*stripe(a-r*.06,16.)*inner;
   float incidence=dot(front,keyRay);
   float incident=mix(wrapLight,1.,smoothstep(-.44,.74,incidence));
-  vec3 amber=irisColor*(.128+1.02*w)*mottling*incident;
-  amber=mix(amber,amber*vec3(1.36,.93,.59),smoothstep(.21,.59,r)*.49);
-  amber=mix(amber,vec3(.021,.011,.009),smoothstep(.754,.956,r));
-  vec3 c=mix(amber,vec3(.05,.021,.014),smoothstep(.98,1.38,r));
-  // Shallow radial relief and a dark limbal margin. Pupil width
-  // follows the incident light, independently of blinking.
+  vec3 amber=irisColor*(.15+1.06*w)*mottling*incident;
+  amber=mix(amber,amber*vec3(1.38,.92,.55),smoothstep(.21,.59,r)*.52);
+  amber=mix(amber,vec3(.016,.009,.007),smoothstep(.74,.952,r));
+  vec3 c=mix(amber,vec3(.044,.019,.013),smoothstep(.98,1.38,r));
   float limbus=smoothstep(.68,.99,r);
-  c*=.74+.36*k-.21*limbus+.121*sin(89.*r+26.*k);
+  c*=.74+.38*k-.22*limbus+.13*sin(89.*r+26.*k);
   float margin=1.-smoothstep(.32,1.,abs(plane.x));
   c*=mix(linerShade,1.,margin);
   vec2 t=p/vec2(pupil*dilation*irisWidth,.843*radius);
   float eye=length(t);
   float edge=clamp(.52*fwidth(eye),.032,.21);
-  c=mix(c,vec3(.002,.0014,.002),1.-smoothstep(1.-edge,1.+edge,eye+.021*(k-.5)));
-  float fres=pow(1.-clamp(dot(N,V),0.,1.),3.);
+  float pupilMask=1.-smoothstep(1.-edge,1.+edge,eye+.021*(k-.5));
+  float twilight=1.-smoothstep(.25,.95,lux);
+  float coaxial=pow(clamp(dot(V,keyRay)*.5+.5,0.,1.),3.2);
+  vec3 pupilCore=vec3(.0014,.0010,.0012)+tapetumHue*tapetumGain*exp(-eye*eye*1.9)*(.12+.88*twilight)*(.3+.7*coaxial)*.38;
+  c=mix(c,pupilCore,pupilMask);
+  // Physical corneal dome Fresnel (IOR = 1.376, F0 = 0.0250)
+  float f=1.-clamp(dot(N,V),0.,1.);
+  float fres=.025+.975*f*f*f*f*f;
   vec3 R=reflect(-V,N);
   float sky=smoothstep(-.13,.88,R.y);
   float canopy=.69+.18*sin(37.*R.x+cos(21.*R.y))+.102*cos(63.*R.z+2.*sin(R.y*18.));
@@ -75,29 +78,28 @@ void main(){
   vec3 clearing=textureCube(grove,R).rgb;
   vec3 environment=vec3(.169,.193,.212)*sky*(.18+.74*canopy);
   vec3 reflectance=mix(environment,clearing,reflected*.78);
-  float glint=.79*pow(max(0.,dot(R,keyRay)),427.);
-  glint+=.24*pow(max(0.,dot(R,normalize(vec3(-.56,.56,-.654)))),596.);
+  float glint=.88*pow(max(0.,dot(R,keyRay)),427.);
+  glint+=.28*pow(max(0.,dot(R,normalize(vec3(-.56,.56,-.654)))),596.);
   vec2 highlight=plane-vec2((.264+.044*R.x)*side,.462*aspect+.033*R.y);
-  glint+=.18*exp(-dot(highlight,highlight)*312.);
-  glint+=.69*exp(-dot(highlight,highlight)*1352.);
+  glint+=.20*exp(-dot(highlight,highlight)*312.);
+  glint+=.76*exp(-dot(highlight,highlight)*1352.);
   float soft=exp(-dot(highlight,highlight)*21.);
   float curve=pow(max(0.,1.-plane.x*plane.x),.72);
   float lid=smoothstep(-.035,.28,opening*aspect*curve-plane.y);
   float arc=abs(plane.y+.84*opening*aspect*curve);
   float pool=exp(-arc*arc*1136.)*max(0.,1.-p.x*p.x);
-  float wet=catchLight*pool*(.65+.35*sky);
+  float wet=catchLight*1.55*pool*(.65+.35*sky);
   c*=mix(.57,1.,lux)*mix(1.-shade,1.,lid);
   c*=mix(1.-falloff,1.,smoothstep(.0,.872,dot(front,V)))*(.65+.35*opening);
   c+=((.033+.57*fres)*(.48+.52*sky)+.17*glaze)*reflectance*reflectanceScale*(.43+.57*lid);
-  c+=vec3(.051,.084,.109)*soft*reflectanceScale+vec3(.59,.58,.53)*wet*opening;
-  c+=vec3(1.,.997,.939)*glint*mix(.5,1.,lux)*lid*1.23;
-  // A horizon reflection rolls across the corneal surface with the view.
+  c+=vec3(.051,.084,.109)*soft*reflectanceScale+vec3(.68,.65,.58)*wet*opening;
+  c+=vec3(1.,.997,.939)*glint*mix(.5,1.,lux)*lid*1.32;
   float skyBand=exp(-pow(abs((R.y-.21)*4.5),2.));
   c+=glare*skyBand*reflectanceScale*vec3(.129,.161,.179)*(.57+.25*canopy)*lid;
   float film=1.-smoothstep(-.955,-.899,plane.x-nictitating*(1.-opening)*.696-.17*plane.y);
   c=mix(c,vec3(.189,.083,.069)+.14*reflectance,film*.71);
-  float lower=exp(-pow(abs((plane.y+.85*opening*aspect*curve)*47.),2.));
-  c+=.153*glare*lower*vec3(.74,.86,.96)*smoothstep(.0,.47,curve);
+  float lower=exp(-pow(abs((plane.y+.85*opening*aspect*curve)*58.),2.));
+  c+=.24*glare*lower*vec3(.88,.93,.98)*smoothstep(.0,.47,curve);
   gl_FragColor=vec4(c,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -135,10 +137,13 @@ function eye(parent,s,asset,sign,d){
    return lerp(lerp(ia.depth,ib.depth,b-p),lerp(ic.depth,id.depth,b-p),a-lo);
  }
  const uniforms={},g=d.globe;
+ const tapetumMap={fox:[0.92,0.78,0.24],dog:[0.58,0.86,0.42],cat:[0.76,0.96,0.34],bear:[0.64,0.78,0.28],otter:[0.62,0.84,0.40]};
+ const tap=tapetumMap[asset.id];
  for(const [name,value] of Object.entries({radius:e.iris*(vfx?.iris??1),pupil:e.pupil*e.iris*.71*(vfx?.pupilScale??1),glare:orbit.glare,nictitating:orbit.eyeWet,side:sign,opening:1,
    axisU:u.clone(),tilt:e.tilt,powerRatio:g.refraction,edgeDepth:vfx?.cavity??g.limbDepth,
    linerShade:g.sclera,chamber:vfx?.parallax??g.parallax,wrapLight:g.lightWrap,falloff:g.falloff,
-   irisColor:color(e.tint).multiplyScalar(vfx?.transmission??1),grove:null,reflected:0,irisWidth:1,lux:1,glaze:g.reflection,
+   irisColor:color(e.tint).multiplyScalar(vfx?.transmission??1),tapetumHue:vec(...(tap??[0,0,0])),tapetumGain:tap?0.36:0,
+   grove:null,reflected:0,irisWidth:1,lux:1,glaze:g.reflection,
    reflectanceScale:lerp(1,g.ambient,ramp(g.cornea,g.darkPupil,e.pupil)),
    catchLight:g.caustic,keyRay:vec(...g.light).normalize(),shade:g.lidShade,pole:n.clone(),aspect:e.aspect,gaze:new T.Vector2(),dilation:1}))uniforms[name]={value};
  const globe=grid(group,'Corneal aperture '+sign,width,rows,

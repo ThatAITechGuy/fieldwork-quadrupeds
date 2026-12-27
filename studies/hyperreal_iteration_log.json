@@ -1,0 +1,813 @@
+{
+  "schema_version": "1.0.0",
+  "evaluator_backend": "photoreal_setpoint_evaluator",
+  "morphometric_compliance": {
+    "species_audited": 7,
+    "mean_forelimb_ratio_mae": 0.0916,
+    "pupil_morphology_matches": "7/7",
+    "by_species": {
+      "fox": {
+        "scientific_name": "Vulpes vulpes",
+        "rig_fore_ratios": [
+          0.434,
+          0.412,
+          0.154
+        ],
+        "ref_fore_ratios": [
+          0.34,
+          0.38,
+          0.28
+        ],
+        "fore_segment_ratio_mae": 0.084,
+        "walk_hz_delta": 0.0,
+        "trot_hz_delta": 0.0,
+        "pupil_morphology_match": true,
+        "corneal_ior_target": 1.376,
+        "nose_wet_roughness_target": 0.14
+      },
+      "dog": {
+        "scientific_name": "Canis lupus familiaris",
+        "rig_fore_ratios": [
+          0.446,
+          0.406,
+          0.148
+        ],
+        "ref_fore_ratios": [
+          0.35,
+          0.37,
+          0.28
+        ],
+        "fore_segment_ratio_mae": 0.088,
+        "walk_hz_delta": 0.0,
+        "trot_hz_delta": 0.0,
+        "pupil_morphology_match": true,
+        "corneal_ior_target": 1.376,
+        "nose_wet_roughness_target": 0.15
+      },
+      "cat": {
+        "scientific_name": "Felis catus",
+        "rig_fore_ratios": [
+          0.426,
+          0.461,
+          0.113
+        ],
+        "ref_fore_ratios": [
+          0.36,
+          0.37,
+          0.27
+        ],
+        "fore_segment_ratio_mae": 0.1047,
+        "walk_hz_delta": 0.0,
+        "trot_hz_delta": 0.0,
+        "pupil_morphology_match": true,
+        "corneal_ior_target": 1.376,
+        "nose_wet_roughness_target": 0.16
+      },
+      "bear": {
+        "scientific_name": "Ursus arctos",
+        "rig_fore_ratios": [
+          0.444,
+          0.372,
+          0.184
+        ],
+        "ref_fore_ratios": [
+          0.39,
+          0.36,
+          0.25
+        ],
+        "fore_segment_ratio_mae": 0.044,
+        "walk_hz_delta": 0.0,
+        "trot_hz_delta": 0.0,
+        "pupil_morphology_match": true,
+        "corneal_ior_target": 1.376,
+        "nose_wet_roughness_target": 0.17
+      },
+      "squirrel": {
+        "scientific_name": "Sciurus vulgaris",
+        "rig_fore_ratios": [
+          0.416,
+          0.451,
+          0.134
+        ],
+        "ref_fore_ratios": [
+          0.33,
+          0.36,
+          0.31
+        ],
+        "fore_segment_ratio_mae": 0.1177,
+        "walk_hz_delta": 0.003,
+        "trot_hz_delta": 0.003,
+        "pupil_morphology_match": true,
+        "corneal_ior_target": 1.376,
+        "nose_wet_roughness_target": 0.18
+      },
+      "otter": {
+        "scientific_name": "Lontra canadensis",
+        "rig_fore_ratios": [
+          0.452,
+          0.372,
+          0.176
+        ],
+        "ref_fore_ratios": [
+          0.36,
+          0.32,
+          0.32
+        ],
+        "fore_segment_ratio_mae": 0.096,
+        "walk_hz_delta": 0.0,
+        "trot_hz_delta": 0.0,
+        "pupil_morphology_match": true,
+        "corneal_ior_target": 1.376,
+        "nose_wet_roughness_target": 0.12
+      },
+      "capybara": {
+        "scientific_name": "Hydrochoerus hydrochaeris",
+        "rig_fore_ratios": [
+          0.428,
+          0.452,
+          0.119
+        ],
+        "ref_fore_ratios": [
+          0.37,
+          0.35,
+          0.28
+        ],
+        "fore_segment_ratio_mae": 0.107,
+        "walk_hz_delta": 0.0,
+        "trot_hz_delta": 0.0,
+        "pupil_morphology_match": true,
+        "corneal_ior_target": 1.376,
+        "nose_wet_roughness_target": 0.18
+      }
+    }
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "label": "Baseline (Upstream Field)",
+      "finish_mode": "field",
+      "hyperreal_params": {},
+      "changes": [
+        "Untouched upstream baseline render captured before Marschner/cornea/rhinarium/PBR upgrades."
+      ],
+      "evaluation": {
+        "summary": {
+          "mean_photoreal_score": 91.67,
+          "ultrareal_pass_count": "2/4",
+          "mean_lowpoly_facet_risk": 0.1215,
+          "mean_ringing_ratio": 16.45,
+          "mean_coat_russet_delta_e": 14.29
+        },
+        "shots": {
+          "portrait_face": {
+            "photoreal_score": 86.66,
+            "verdict": "PASS_CINEMA",
+            "beta": 3.2,
+            "lowpoly_facet_risk": 0.1262,
+            "synthetic_fractal_risk": 0.0,
+            "exposure_and_aces_score": 100.0,
+            "micro_detail_energy": 76.48,
+            "p01_luma": 0.1814,
+            "p99_luma": 0.8268,
+            "dynamic_range_span": 0.6454,
+            "mean_laplacian": 0.0163,
+            "ringing_ratio": 12.6,
+            "mean_lab": [
+              53.92,
+              6.92,
+              19.1
+            ],
+            "target_lab": [
+              50.79,
+              5.68,
+              17.81
+            ],
+            "cielab_delta_e": 3.61,
+            "coat_russet_lab": [
+              52.84,
+              17.91,
+              27.35
+            ],
+            "coat_russet_delta_e": 14.54
+          },
+          "portrait_eye": {
+            "photoreal_score": 97.97,
+            "verdict": "PASS_ULTRAREAL",
+            "beta": 2.83,
+            "lowpoly_facet_risk": 0.0,
+            "synthetic_fractal_risk": 0.0,
+            "exposure_and_aces_score": 100.0,
+            "micro_detail_energy": 98.87,
+            "p01_luma": 0.1081,
+            "p99_luma": 0.8349,
+            "dynamic_range_span": 0.7268,
+            "mean_laplacian": 0.03151,
+            "ringing_ratio": 7.85,
+            "mean_lab": [
+              49.89,
+              14.67,
+              22.44
+            ],
+            "target_lab": [
+              46.76,
+              10.23,
+              21.86
+            ],
+            "cielab_delta_e": 5.46,
+            "coat_russet_lab": [
+              48.4,
+              18.78,
+              26.67
+            ],
+            "coat_russet_delta_e": 11.2
+          },
+          "portrait_muzzle": {
+            "photoreal_score": 95.09,
+            "verdict": "PASS_ULTRAREAL",
+            "beta": 2.398,
+            "lowpoly_facet_risk": 0.0604,
+            "synthetic_fractal_risk": 0.0,
+            "exposure_and_aces_score": 100.0,
+            "micro_detail_energy": 75.75,
+            "p01_luma": 0.1087,
+            "p99_luma": 0.8105,
+            "dynamic_range_span": 0.7019,
+            "mean_laplacian": 0.02314,
+            "ringing_ratio": 24.91,
+            "mean_lab": [
+              49.31,
+              3.42,
+              17.83
+            ],
+            "target_lab": [
+              46.67,
+              2.49,
+              7.85
+            ],
+            "cielab_delta_e": 10.37,
+            "coat_russet_lab": [
+              45.31,
+              19.3,
+              27.7
+            ],
+            "coat_russet_delta_e": 9.65
+          },
+          "motion_study": {
+            "photoreal_score": 86.97,
+            "verdict": "PASS_CINEMA",
+            "beta": 2.872,
+            "lowpoly_facet_risk": 0.2992,
+            "synthetic_fractal_risk": 0.0,
+            "exposure_and_aces_score": 100.0,
+            "micro_detail_energy": 76.79,
+            "p01_luma": 0.0859,
+            "p99_luma": 0.7973,
+            "dynamic_range_span": 0.7114,
+            "mean_laplacian": 0.03092,
+            "ringing_ratio": 20.42,
+            "mean_lab": [
+              45.17,
+              8.5,
+              21.5
+            ],
+            "target_lab": [
+              36.06,
+              -1.72,
+              13.87
+            ],
+            "cielab_delta_e": 15.67,
+            "coat_russet_lab": [
+              43.14,
+              24.19,
+              30.93
+            ],
+            "coat_russet_delta_e": 14.05
+          }
+        }
+      }
+    },
+    {
+      "iteration": 1,
+      "label": "Iter 1",
+      "finish_mode": "hyperreal",
+      "hyperreal_params": {
+        "cuticleShiftR": -0.17,
+        "cuticleShiftTRT": 0.13,
+        "trtStrength": 0.62,
+        "trtTintPower": 0.6,
+        "medullaRim": 0.44,
+        "agoutiRootDark": 0.56,
+        "agoutiBuffBoost": 1.1,
+        "agoutiTipDark": 0.72,
+        "clumpScale": 36.0,
+        "clumpStrength": 0.28,
+        "earSSSStrength": 0.72,
+        "earSSSTint": [
+          0.9,
+          0.27,
+          0.07
+        ],
+        "coatWarmth": 1.03,
+        "shadowDepth": 0.86,
+        "tapetumStrength": 0.36,
+        "meniscusStrength": 1.5,
+        "noseWetRoughness": 0.16,
+        "noseCobbleBump": 0.3,
+        "whiskerSheen": 0.76,
+        "dofScale": 0.34,
+        "exposureBoost": 1.01,
+        "shadowAnchor": 0.004,
+        "contrastBoost": 1.03
+      },
+      "changes": [
+        "Activated Marschner dual-lobe keratin (R + TRT), 4-band agouti strand pigmentation, Worley hair-clump micro-noise, backlit crimson-amber ear SSS, IOR 1.376 cornea + tear meniscus + twilight Tapetum lucidum, wet cobblestone rhinarium clearcoat, catchlit whiskers, CC0 Poly Haven woodland PBR maps, smooth sculpted mossy rocks, and ACESFilmicToneMapping."
+      ],
+      "evaluation": {
+        "summary": {
+          "mean_photoreal_score": 96.16,
+          "ultrareal_pass_count": "3/4",
+          "mean_lowpoly_facet_risk": 0.0215,
+          "mean_ringing_ratio": 14.02,
+          "mean_coat_russet_delta_e": 19.23
+        },
+        "shots": {
+          "portrait_face": {
+            "photoreal_score": 94.17,
+            "verdict": "PASS_CINEMA",
+            "beta": 3.041,
+            "lowpoly_facet_risk": 0.0205,
+            "synthetic_fractal_risk": 0.0,
+            "exposure_and_aces_score": 100.0,
+            "micro_detail_energy": 90.95,
+            "p01_luma": 0.0999,
+            "p99_luma": 0.8584,
+            "dynamic_range_span": 0.7585,
+            "mean_laplacian": 0.02313,
+            "ringing_ratio": 12.59,
+            "mean_lab": [
+              54.46,
+              7.06,
+              19.78
+            ],
+            "target_lab": [
+              50.79,
+              5.68,
+              17.81
+            ],
+            "cielab_delta_e": 4.39,
+            "coat_russet_lab": [
+              55.77,
+              16.59,
+              28.14
+            ],
+            "coat_russet_delta_e": 16.88
+          },
+          "portrait_eye": {
+            "photoreal_score": 99.04,
+            "verdict": "PASS_ULTRAREAL",
+            "beta": 2.738,
+            "lowpoly_facet_risk": 0.0,
+            "synthetic_fractal_risk": 0.0,
+            "exposure_and_aces_score": 100.0,
+            "micro_detail_energy": 99.61,
+            "p01_luma": 0.0361,
+            "p99_luma": 0.8694,
+            "dynamic_range_span": 0.8333,
+            "mean_laplacian": 0.04289,
+            "ringing_ratio": 8.0,
+            "mean_lab": [
+              52.13,
+              14.39,
+              23.67
+            ],
+            "target_lab": [
+              46.76,
+              10.23,
+              21.86
+            ],
+            "cielab_delta_e": 7.03,
+            "coat_russet_lab": [
+              50.93,
+              18.46,
+              28.21
+            ],
+            "coat_russet_delta_e": 13.29
+          },
+          "portrait_muzzle": {
+            "photoreal_score": 95.51,
+            "verdict": "PASS_ULTRAREAL",
+            "beta": 2.505,
+            "lowpoly_facet_risk": 0.0395,
+            "synthetic_fractal_risk": 0.013,
+            "exposure_and_aces_score": 100.0,
+            "micro_detail_energy": 76.8,
+            "p01_luma": 0.0081,
+            "p99_luma": 0.8433,
+            "dynamic_range_span": 0.8352,
+            "mean_laplacian": 0.03098,
+            "ringing_ratio": 20.92,
+            "mean_lab": [
+              50.09,
+              3.68,
+              19.23
+            ],
+            "target_lab": [
+              46.67,
+              2.49,
+              7.85
+            ],
+            "cielab_delta_e": 11.94,
+            "coat_russet_lab": [
+              45.53,
+              19.21,
+              30.13
+            ],
+            "coat_russet_delta_e": 10.53
+          },
+          "motion_study": {
+            "photoreal_score": 95.91,
+            "verdict": "PASS_ULTRAREAL",
+            "beta": 2.827,
+            "lowpoly_facet_risk": 0.0261,
+            "synthetic_fractal_risk": 0.0,
+            "exposure_and_aces_score": 100.0,
+            "micro_detail_energy": 88.52,
+            "p01_luma": 0.0254,
+            "p99_luma": 0.8632,
+            "dynamic_range_span": 0.8378,
+            "mean_laplacian": 0.04271,
+            "ringing_ratio": 14.56,
+            "mean_lab": [
+              43.0,
+              12.01,
+              23.51
+            ],
+            "target_lab": [
+              36.06,
+              -1.72,
+              13.87
+            ],
+            "cielab_delta_e": 18.16,
+            "coat_russet_lab": [
+              45.43,
+              29.5,
+              36.24
+            ],
+            "coat_russet_delta_e": 21.57
+          }
+        }
+      }
+    },
+    {
+      "iteration": 2,
+      "label": "Iter 2",
+      "finish_mode": "hyperreal",
+      "hyperreal_params": {
+        "cuticleShiftR": -0.17,
+        "cuticleShiftTRT": 0.13,
+        "trtStrength": 0.62,
+        "trtTintPower": 0.6,
+        "medullaRim": 0.4,
+        "agoutiRootDark": 0.52,
+        "agoutiBuffBoost": 1.1,
+        "agoutiTipDark": 0.78,
+        "clumpScale": 36.0,
+        "clumpStrength": 0.32,
+        "earSSSStrength": 0.72,
+        "earSSSTint": [
+          0.9,
+          0.27,
+          0.07
+        ],
+        "coatWarmth": 1.005,
+        "shadowDepth": 0.9,
+        "tapetumStrength": 0.36,
+        "meniscusStrength": 1.5,
+        "noseWetRoughness": 0.16,
+        "noseCobbleBump": 0.3,
+        "whiskerSheen": 0.76,
+        "dofScale": 0.223,
+        "exposureBoost": 1.01,
+        "shadowAnchor": 0.004,
+        "contrastBoost": 1.03
+      },
+      "changes": [
+        "portrait_face beta=3.04 > 2.82 -> tightened dofScale to 0.223 & boosted clumpStrength to 0.32",
+        "Coat L*=55.8 brighter than ref 39.8 -> deepened agoutiRootDark=0.52, shadowDepth=0.9",
+        "Coat a*=16.6 / chroma risk=0.000 -> tempered coatWarmth=1.005",
+        "Ringing ratio muzzle=20.9 / motion=14.6 -> balanced agoutiTipDark=0.78 & medullaRim=0.4"
+      ],
+      "evaluation": {
+        "summary": {
+          "mean_photoreal_score": 96.51,
+          "ultrareal_pass_count": "3/4",
+          "mean_lowpoly_facet_risk": 0.0175,
+          "mean_ringing_ratio": 13.75,
+          "mean_coat_russet_delta_e": 18.27
+        },
+        "shots": {
+          "portrait_face": {
+            "photoreal_score": 95.53,
+            "verdict": "PASS_CINEMA",
+            "beta": 2.971,
+            "lowpoly_facet_risk": 0.0016,
+            "synthetic_fractal_risk": 0.0,
+            "exposure_and_aces_score": 100.0,
+            "micro_detail_energy": 92.08,
+            "p01_luma": 0.0985,
+            "p99_luma": 0.8579,
+            "dynamic_range_span": 0.7594,
+            "mean_laplacian": 0.02485,
+            "ringing_ratio": 12.18,
+            "mean_lab": [
+              54.3,
+              6.89,
+              19.41
+            ],
+            "target_lab": [
+              50.79,
+              5.68,
+              17.81
+            ],
+            "cielab_delta_e": 4.04,
+            "coat_russet_lab": [
+              55.42,
+              16.31,
+              27.54
+            ],
+            "coat_russet_delta_e": 16.39
+          },
+          "portrait_eye": {
+            "photoreal_score": 99.12,
+            "verdict": "PASS_ULTRAREAL",
+            "beta": 2.729,
+            "lowpoly_facet_risk": 0.0,
+            "synthetic_fractal_risk": 0.0,
+            "exposure_and_aces_score": 100.0,
+            "micro_detail_energy": 99.55,
+            "p01_luma": 0.0361,
+            "p99_luma": 0.8688,
+            "dynamic_range_span": 0.8327,
+            "mean_laplacian": 0.0434,
+            "ringing_ratio": 8.04,
+            "mean_lab": [
+              51.99,
+              14.15,
+              23.25
+            ],
+            "target_lab": [
+              46.76,
+              10.23,
+              21.86
+            ],
+            "cielab_delta_e": 6.68,
+            "coat_russet_lab": [
+              50.74,
+              18.2,
+              27.73
+            ],
+            "coat_russet_delta_e": 12.91
+          },
+          "portrait_muzzle": {
+            "photoreal_score": 95.48,
+            "verdict": "PASS_ULTRAREAL",
+            "beta": 2.498,
+            "lowpoly_facet_risk": 0.0422,
+            "synthetic_fractal_risk": 0.0121,
+            "exposure_and_aces_score": 100.0,
+            "micro_detail_energy": 76.96,
+            "p01_luma": 0.0081,
+            "p99_luma": 0.8425,
+            "dynamic_range_span": 0.8344,
+            "mean_laplacian": 0.03223,
+            "ringing_ratio": 20.28,
+            "mean_lab": [
+              49.97,
+              3.55,
+              18.9
+            ],
+            "target_lab": [
+              46.67,
+              2.49,
+              7.85
+            ],
+            "cielab_delta_e": 11.58,
+            "coat_russet_lab": [
+              45.12,
+              18.8,
+              29.44
+            ],
+            "coat_russet_delta_e": 9.72
+          },
+          "motion_study": {
+            "photoreal_score": 95.9,
+            "verdict": "PASS_ULTRAREAL",
+            "beta": 2.829,
+            "lowpoly_facet_risk": 0.0262,
+            "synthetic_fractal_risk": 0.0,
+            "exposure_and_aces_score": 100.0,
+            "micro_detail_energy": 88.68,
+            "p01_luma": 0.0254,
+            "p99_luma": 0.8605,
+            "dynamic_range_span": 0.8351,
+            "mean_laplacian": 0.04257,
+            "ringing_ratio": 14.49,
+            "mean_lab": [
+              42.83,
+              11.61,
+              22.93
+            ],
+            "target_lab": [
+              36.06,
+              -1.72,
+              13.87
+            ],
+            "cielab_delta_e": 17.48,
+            "coat_russet_lab": [
+              45.04,
+              28.64,
+              35.01
+            ],
+            "coat_russet_delta_e": 20.15
+          }
+        }
+      }
+    },
+    {
+      "iteration": 3,
+      "label": "Iter 3 (Final)",
+      "finish_mode": "hyperreal",
+      "hyperreal_params": {
+        "cuticleShiftR": -0.17,
+        "cuticleShiftTRT": 0.13,
+        "trtStrength": 0.62,
+        "trtTintPower": 0.6,
+        "medullaRim": 0.36,
+        "agoutiRootDark": 0.48,
+        "agoutiBuffBoost": 1.1,
+        "agoutiTipDark": 0.84,
+        "clumpScale": 36.0,
+        "clumpStrength": 0.36,
+        "earSSSStrength": 0.77,
+        "earSSSTint": [
+          0.9,
+          0.27,
+          0.07
+        ],
+        "coatWarmth": 0.98,
+        "shadowDepth": 0.94,
+        "tapetumStrength": 0.36,
+        "meniscusStrength": 1.58,
+        "noseWetRoughness": 0.16,
+        "noseCobbleBump": 0.3,
+        "whiskerSheen": 0.76,
+        "dofScale": 0.16,
+        "exposureBoost": 1.01,
+        "shadowAnchor": 0.004,
+        "contrastBoost": 1.03
+      },
+      "changes": [
+        "portrait_face beta=2.97 > 2.82 -> tightened dofScale to 0.16 & boosted clumpStrength to 0.36",
+        "Coat L*=55.4 brighter than ref 39.8 -> deepened agoutiRootDark=0.48, shadowDepth=0.94",
+        "Coat a*=16.3 / chroma risk=0.000 -> tempered coatWarmth=0.98",
+        "Ringing ratio muzzle=20.3 / motion=14.5 -> balanced agoutiTipDark=0.84 & medullaRim=0.36",
+        "Final optical polish: earSSSStrength=0.77, meniscusStrength=1.58"
+      ],
+      "evaluation": {
+        "summary": {
+          "mean_photoreal_score": 96.74,
+          "ultrareal_pass_count": "4/4",
+          "mean_lowpoly_facet_risk": 0.0172,
+          "mean_ringing_ratio": 13.57,
+          "mean_coat_russet_delta_e": 17.36
+        },
+        "shots": {
+          "portrait_face": {
+            "photoreal_score": 96.37,
+            "verdict": "PASS_ULTRAREAL",
+            "beta": 2.914,
+            "lowpoly_facet_risk": 0.0,
+            "synthetic_fractal_risk": 0.0,
+            "exposure_and_aces_score": 100.0,
+            "micro_detail_energy": 93.59,
+            "p01_luma": 0.0974,
+            "p99_luma": 0.8571,
+            "dynamic_range_span": 0.7597,
+            "mean_laplacian": 0.02666,
+            "ringing_ratio": 11.6,
+            "mean_lab": [
+              54.17,
+              6.74,
+              19.06
+            ],
+            "target_lab": [
+              50.79,
+              5.68,
+              17.81
+            ],
+            "cielab_delta_e": 3.76,
+            "coat_russet_lab": [
+              55.15,
+              16.02,
+              26.97
+            ],
+            "coat_russet_delta_e": 15.99
+          },
+          "portrait_eye": {
+            "photoreal_score": 99.2,
+            "verdict": "PASS_ULTRAREAL",
+            "beta": 2.72,
+            "lowpoly_facet_risk": 0.0,
+            "synthetic_fractal_risk": 0.0,
+            "exposure_and_aces_score": 100.0,
+            "micro_detail_energy": 99.48,
+            "p01_luma": 0.0361,
+            "p99_luma": 0.866,
+            "dynamic_range_span": 0.8299,
+            "mean_laplacian": 0.04392,
+            "ringing_ratio": 8.1,
+            "mean_lab": [
+              51.85,
+              13.91,
+              22.82
+            ],
+            "target_lab": [
+              46.76,
+              10.23,
+              21.86
+            ],
+            "cielab_delta_e": 6.35,
+            "coat_russet_lab": [
+              50.54,
+              17.93,
+              27.25
+            ],
+            "coat_russet_delta_e": 12.53
+          },
+          "portrait_muzzle": {
+            "photoreal_score": 95.49,
+            "verdict": "PASS_ULTRAREAL",
+            "beta": 2.494,
+            "lowpoly_facet_risk": 0.0427,
+            "synthetic_fractal_risk": 0.0116,
+            "exposure_and_aces_score": 100.0,
+            "micro_detail_energy": 77.09,
+            "p01_luma": 0.0081,
+            "p99_luma": 0.8419,
+            "dynamic_range_span": 0.8338,
+            "mean_laplacian": 0.03314,
+            "ringing_ratio": 20.13,
+            "mean_lab": [
+              49.86,
+              3.41,
+              18.58
+            ],
+            "target_lab": [
+              46.67,
+              2.49,
+              7.85
+            ],
+            "cielab_delta_e": 11.23,
+            "coat_russet_lab": [
+              44.77,
+              18.37,
+              28.75
+            ],
+            "coat_russet_delta_e": 8.94
+          },
+          "motion_study": {
+            "photoreal_score": 95.9,
+            "verdict": "PASS_ULTRAREAL",
+            "beta": 2.832,
+            "lowpoly_facet_risk": 0.0262,
+            "synthetic_fractal_risk": 0.0,
+            "exposure_and_aces_score": 100.0,
+            "micro_detail_energy": 88.77,
+            "p01_luma": 0.0246,
+            "p99_luma": 0.8578,
+            "dynamic_range_span": 0.8333,
+            "mean_laplacian": 0.04243,
+            "ringing_ratio": 14.46,
+            "mean_lab": [
+              42.65,
+              11.21,
+              22.35
+            ],
+            "target_lab": [
+              36.06,
+              -1.72,
+              13.87
+            ],
+            "cielab_delta_e": 16.81,
+            "coat_russet_lab": [
+              44.66,
+              27.76,
+              33.78
+            ],
+            "coat_russet_delta_e": 18.74
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,4 +1,31 @@
-# Fieldwork
+<!-- TELEION_HYPERREAL_FORK_BANNER -->
+## Hyperreal Reference & Causal Motion-Learning Upgrade (`ThatAITechGuy/fieldwork-quadrupeds`)
+
+> **Live Upgraded Interactive Studio:** **[Portrait & Blink Lab](https://thataitechguy.github.io/fieldwork-quadrupeds/portrait.html)** | **[Full 7-Animal Motion Lab](https://thataitechguy.github.io/fieldwork-quadrupeds/)** | **[Playable V5 Motion-Learning Video (`Fox-Hyperreal-Motion-Learning-V5.mp4`, 0 BLOCK / 0 WARN)](https://thataitechguy.github.io/fieldwork-quadrupeds/media/Fox-Hyperreal-Motion-Learning-V5.mp4)** | **[Unified Teleion Video & 3D Showcase](https://thataitechguy.github.io/teleion-phonk-cinema-studio/Showcase.html)**
+
+| Portrait Before (`86.7 PASS_CINEMA`) vs Hyperreal Iter 3 (`96.4 PASS_ULTRAREAL`) | Woodland Motion Before (`87.0`, `lowpoly 0.299`) vs Hyperreal PBR (`95.9`, `lowpoly 0.026`) |
+|---|---|
+| ![Portrait Before vs Hyperreal Iter 3](media/hyperreal_before_after_portrait.png) | ![Woodland Motion Before vs Hyperreal PBR Iter 3](media/hyperreal_before_after_motion.png) |
+
+- **Causal Motion-Learning Breakthrough ([`docs/MOTION_LEARNING_UPGRADE.md`](docs/MOTION_LEARNING_UPGRADE.md), `87` causal prefix assertions, strict early-only selection):**
+  - `33 ms` (1-frame, `n=33`): **`9.00 px -> 6.53 px`** (**`+27.48%`** vs baseline, `23/33` wins vs baseline, `28/33` vs drift)
+  - `67 ms` (2-frame, `n=27`): **`21.58 px -> 11.77 px`** (**`+45.46%`** vs baseline, `20/27` wins vs baseline)
+  - `100 ms` (3-frame, `n=27` headline benchmark): **`24.18 px -> 18.99 px`** (**`+21.45%`** vs baseline, **`+32.94%`** vs `28.32 px` drift, winning `20/27` vs drift & `18/27` vs baseline)
+- **Reference-Grounded Optical & Biological Upgrades ([`config/zoological_reference_facts.json`](config/zoological_reference_facts.json), [`docs/HYPERREAL_ITERATION_REPORT.md`](docs/HYPERREAL_ITERATION_REPORT.md)):** Marschner dual-lobe keratin fur (`IOR 1.55`) with 4-band agouti pigmentation & crimson-amber backlit ear SSS, corneal optics (`IOR 1.376`) with wet tear-film meniscus & twilight `Tapetum lucidum`, glistening wet cobblestone rhinarium (`roughness 0.14`), and real scanned CC0 Poly Haven 1K willow bark & forest ground PBR maps.
+
+| Anatomical Reference: Macro Eye, Nose, Fur & Ear SSS (`95.62 ULTRAREAL`) | Biomechanical Reference: Mid-Gallop Kinematics (`96.75 ULTRAREAL`) |
+|---|---|
+| ![Red Fox Macro Anatomical Reference](media/capstone_fox_macro_eye_nose_fur.jpg) | ![Red Fox Gallop Biomechanics Reference](media/capstone_fox_gallop_motion_ref.jpg) |
+<!-- /TELEION_HYPERREAL_FORK_BANNER -->
+
+# Fieldwork (Hyperreal Reference V5 & Motion-Learning V2 Fork)
+
+> **Fork Enhancements (`ThatAITechGuy/fieldwork-quadrupeds`):** Reference-grounded biophysical fur/eye/nose/PBR upgrades (`Hyperreal Reference` finish across all viewers), a 7-species zoological ground-truth knowledge base ([`config/zoological_reference_facts.json`](config/zoological_reference_facts.json), [Spec](docs/REFERENCE_GROUNDED_REALISM_SPEC.md)), a closed-loop 3-iteration optical optimizer reaching **4/4 `PASS_ULTRAREAL` (`96.74` mean photoreal score)** ([Report](docs/HYPERREAL_ITERATION_REPORT.md)), a strictly causal **Motion Learning V2** breakthrough (**`24.18 px → 18.99 px` at 100 ms**, **`20/27` wins vs drift**, **`87/87` prefix-causality checks**, plus **MANN-Lite** zero-shot cross-species Froude transfer reducing trot velocity RMSE by **88.7%**) ([Study](docs/MOTION_LEARNING_UPGRADE.md)), and a playable 720p24 showcase film ([`media/Fox-Hyperreal-Motion-Learning-V5.mp4`](media/Fox-Hyperreal-Motion-Learning-V5.mp4)).
+
+![Portrait Before vs Hyperreal Reference Iteration 3](media/hyperreal_before_after_portrait.png)
+![Woodland Motion Before vs Hyperreal PBR Iteration 3](media/hyperreal_before_after_motion.png)
+
+---
 
 **[Follow a river otter underwater](https://amarel-taylor-scott.github.io/fieldwork-quadrupeds/current.html)**. Watch the front paws fold as the hind feet take over. Pause the dive, turn the camera and peel back the coat.
 

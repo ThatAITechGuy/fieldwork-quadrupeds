@@ -43,11 +43,12 @@ export async function encounter(lib,{quality='studio',profile='fox',prior=false,
  const own=renderer==null;
  const gl=renderer??new T.WebGLRenderer({antialias:false,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
  gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFShadowMap;
+ gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=1.0;
  const camera=new T.PerspectiveCamera(g.aim.eye.angle,1,d.near,d.far);
  const scene=new T.Scene(),actor={id:profile,scale:1};
  const stage=woodland(scene,cfg,{cast:[actor],props:[]},quality);
  const probe=eyeProbe(gl,stage,cfg,quality);
- const image=lens(gl,camera,cfg.woods,quality);
+ const image=lens(gl,camera,cfg.woods,quality,cfg.finish.hyperreal);
  let animal=await lib.create(profile,{quality,prior});
  animal.root.position.set(...c.centre);
  scene.add(animal.root);animal.root.updateMatrixWorld(true);
@@ -61,12 +62,13 @@ export async function encounter(lib,{quality='studio',profile='fox',prior=false,
    gl.setSize(w,h,false);image.resize(w,h);camera.aspect=w/h;
  }
  function frame(f,{take='turn',clock='fitted',angle='face',zoom=1,yaw=0,pitch=0,coat=0,layer='fur',
-        light='autumn',lighting={},heading=c.heading,blink,fixed=false,paired=true,tracked=true,rays='off',depth=true,exposure=1,finish=false}={}){
+        light='autumn',lighting={},heading=c.heading,blink,fixed=false,paired=true,tracked=true,rays='off',depth=true,exposure=1,finish=false,material}={}){
    const q=g.aim[angle];
    if(!q||!sameLight.has(light))throw RangeError('Choose a camera and lighting preset');
    const state=performanceAt(cfg,spec,take,f,clock,fixed,paired,tracked);
    if(animal.layer!==layer)animal.show(layer);
    if(animal.style!==coat)animal.coat(coat);
+   if(material&&Object.hasOwn(cfg.finish.coats,material))animal.fur.texture(material);
    if(blink!==undefined)state.input.blink=state.input.performance.blink=state.blink=clamp(blink);
    const azimuth=heading*TAU/360;
    animal.root.rotation.y=azimuth;animal.root.updateMatrixWorld(true);
